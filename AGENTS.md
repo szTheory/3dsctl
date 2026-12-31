@@ -9,4 +9,4 @@
 - Do not touch a physical console without the owner's say-so for that run.
 - Every new check needs a planted failure that turns it red; running zero cases is a failure.
 - Local and CI use the same commands. Prefer small, flat dependencies.
-- Planning lives in the ignored local `.planning/` checkout. Public builds and docs must not depend on it.
+- Keep planning content in the private `.planning/` submodule. Public builds and docs must work without it.
