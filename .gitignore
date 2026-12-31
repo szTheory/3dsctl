@@ -1,0 +1,11 @@
+/.local/
+/.gsd/
+/build/
+/dist/
+*.3dsx
+*.3ds
+*.cia
+*.elf
+*.smdh
+.DS_Store
+/.claude/CLAUDE.md

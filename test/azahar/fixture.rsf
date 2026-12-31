@@ -1,0 +1,10 @@
+BasicInfo:
+  Title: Probe
+  ProductCode: CTR-P-PRBE
+TitleInfo:
+  UniqueId: 0xF7A01
+  Category: Application
+Option:
+  EnableCrypt: false
+  MediaFootPadding: false
+  EnableCompress: true

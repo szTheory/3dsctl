@@ -1,0 +1,5 @@
+[submodule "planning"]
+	path = .planning
+	url = https://github.com/szTheory/3dsctl-planning.git
+	branch = main
+	ignore = all

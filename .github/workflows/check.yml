@@ -1,0 +1,29 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - run: sh test/check.sh
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Install emulator dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth xdotool squashfs-tools \
+            libgl1-mesa-dri libgl1 libegl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-keysyms1 libxcb-randr0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libpulse0 \
+            libasound2t64 libnss3 libdbus-1-3 libfontconfig1 fonts-dejavu-core libopengl0 \
+            libharfbuzz0b libjack-jackd2-0 libfribidi0 libusb-1.0-0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrender1 libxi6 libxtst6 libxss1 libxrandr2
+      - run: sh test/azahar/check.sh
